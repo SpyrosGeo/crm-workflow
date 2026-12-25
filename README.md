@@ -19,13 +19,13 @@ A hook blocks Claude's file edits on a branch whose name contains a ticket key u
 
 ## Set up a product repo
 
-Add to `.claude/settings.json`, with the real location of this repo:
+Add to `.claude/settings.json`:
 
 ```json
 {
   "extraKnownMarketplaces": {
     "crm-workflow": {
-      "source": { "source": "git", "url": "git@bitbucket.org:YOUR-WORKSPACE/crm-workflow.git" }
+      "source": { "source": "github", "repo": "SpyrosGeo/crm-workflow" }
     }
   },
   "enabledPlugins": { "crm@crm-workflow": true }
@@ -67,7 +67,7 @@ This fails branches without a Jira key, including those from dependency-update b
 
 ## Set up each person
 
-1. Have a Bitbucket SSH key that works without a prompt, for example through `ssh-agent`. Claude Code uses it to fetch this plugin.
+1. Have a Bitbucket SSH key that works without a prompt, for example through `ssh-agent`, so Claude can fetch and push branches.
 2. Have Node.js and Git on `PATH`, backend developers too. **Without Node the approval hook cannot run, and edits are not blocked.** Check with `node --version`.
 3. Open Claude Code in a product repo, trust the folder, run `/mcp` and sign in to the plugin's `atlassian` server.
 
