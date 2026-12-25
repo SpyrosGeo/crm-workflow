@@ -10,7 +10,7 @@ Claude Code plugin with the shared ticket-to-PR workflow for the CRM repos.
 | `/crm:ticket KEY` | Requirements and open questions in `docs/plans/KEY.md` |
 | `/crm:plan KEY` | Questions, then a plan a person approves |
 | `/crm:build KEY` | Test-first implementation of the approved plan |
-| `/crm:check KEY` | Code and security review; also takes a PR number |
+| `/crm:check KEY` | Code and security review; also takes a PR number. Add `--fix` to fix blockers and majors and review again, at most twice |
 | `/crm:pr KEY` | Commit and pull request, after confirmation |
 | `/crm:doctor` | Checks the setup of this computer and repo; changes nothing |
 
