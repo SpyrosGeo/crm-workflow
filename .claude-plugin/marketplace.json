@@ -1,0 +1,12 @@
+{
+  "name": "crm-workflow",
+  "description": "Shared Claude Code workflow for the CRM team",
+  "owner": { "name": "CRM team" },
+  "plugins": [
+    {
+      "name": "crm",
+      "source": "./",
+      "description": "Ticket-to-PR workflow for the CRM frontend and backend repos"
+    }
+  ]
+}
