@@ -12,6 +12,7 @@ Claude Code plugin with the shared ticket-to-PR workflow for the CRM repos.
 | `/crm:build KEY` | Test-first implementation of the approved plan |
 | `/crm:check KEY` | Code and security review; also takes a PR number |
 | `/crm:pr KEY` | Commit and pull request, after confirmation |
+| `/crm:doctor` | Checks the setup of this computer and repo; changes nothing |
 
 `/crm:run` continues from the state of the plan file, so you can switch between it and the single steps at any time.
 
@@ -70,6 +71,7 @@ This fails branches without a Jira key, including those from dependency-update b
 1. Have a Bitbucket SSH key that works without a prompt, for example through `ssh-agent`, so Claude can fetch and push branches.
 2. Have Node.js and Git on `PATH`, backend developers too. **Without Node the approval hook cannot run, and edits are not blocked.** Check with `node --version`.
 3. Open Claude Code in a product repo, trust the folder, run `/mcp` and sign in to the plugin's `atlassian` server.
+4. Run `/crm:doctor` to check the result.
 
 This needs Jira Cloud and Bitbucket Cloud. The Bitbucket workspace must be linked to your Atlassian organization, and an admin may have to allow the Atlassian MCP server.
 
