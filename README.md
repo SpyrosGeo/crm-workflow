@@ -75,6 +75,27 @@ This fails branches without a Jira key, including those from dependency-update b
 
 This needs Jira Cloud and Bitbucket Cloud. The Bitbucket workspace must be linked to your Atlassian organization, and an admin may have to allow the Atlassian MCP server.
 
+### Update the plugin
+
+Run in a terminal, then restart Claude Code:
+
+```bash
+claude plugin marketplace update crm-workflow
+claude plugin update crm@crm-workflow --scope project
+```
+
+Run the second command inside the product repo. Leave out `--scope project` if you installed the plugin for yourself with `/plugin install`.
+
+### Optional: run without your personal setup
+
+To use only the built-in skills and what the repo provides, start Claude Code in the product repo with:
+
+```bash
+claude --setting-sources project,local
+```
+
+This leaves out everything at user level: skills, plugins, hooks, permissions and other settings in `~/.claude`. The `crm` plugin still loads if the repo's `.claude/settings.json` enables it. Settings managed by your organization still apply.
+
 ### Windows
 
 - **Native Windows:** install Git for Windows, so Claude uses the same Bash commands as everyone else.
